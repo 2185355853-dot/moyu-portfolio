@@ -143,7 +143,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   min-height:min(660px,84vh);
   display:flex;align-items:center;
 }
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 46%;transform:scale(1.02)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 46%;transform:scale(1.02);
+  animation:heroKen 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes heroKen{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.09) translate3d(-1.4%,-1.2%,0)}}
+.hero-glow{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(620px 400px at 74% 48%,rgba(111,227,210,.20),transparent 70%),radial-gradient(520px 340px at 88% 70%,rgba(142,155,255,.16),transparent 72%);
+  mix-blend-mode:screen;animation:glowBreath 7.5s ease-in-out infinite alternate}
+@keyframes glowBreath{from{opacity:.22}to{opacity:.9}}
 .hero-scrim{
   position:absolute;inset:0;
   background:
@@ -407,6 +413,7 @@ textarea.field{resize:vertical;min-height:96px;line-height:1.7}
   letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.10);
   user-select:none;
 }
+.footer-bottom-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .footer-bottom{
   margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -461,6 +468,57 @@ textarea.field{resize:vertical;min-height:96px;line-height:1.7}
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
 
+
+/* ===================== 视频感开场动画 ===================== */
+html.intro-lock,html.intro-lock body{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:300;background:#050609;color:#E9EBEF;overflow:hidden;
+  transition:opacity .85s ease,transform 1.05s cubic-bezier(.7,0,.2,1);will-change:opacity,transform}
+.intro.is-out{opacity:0;transform:scale(1.06);pointer-events:none}
+.intro-media{position:absolute;inset:0;overflow:hidden}
+.intro-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  animation:introImg 5.4s cubic-bezier(.22,.6,.2,1) .05s forwards;will-change:transform,opacity}
+.intro-img--desktop{object-position:72% 42%;display:block;transform-origin:72% 50%}
+.intro-img--mobile{object-position:50% 22%;display:none;transform-origin:50% 30%}
+.intro-media::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(1100px 640px at 32% 52%,rgba(5,6,9,.30),rgba(5,6,9,.80) 80%),
+    linear-gradient(to top,rgba(5,6,9,.95) 0%,rgba(5,6,9,.18) 48%,rgba(5,6,9,.62) 100%)}
+@keyframes introImg{0%{opacity:0;transform:scale(1.16)}14%{opacity:1}100%{opacity:1;transform:scale(1.03)}}
+
+.intro-bars{position:absolute;inset:0;z-index:2;pointer-events:none}
+.intro-bars i{position:absolute;left:0;right:0;height:10vh;background:#050609;animation:introBar 1.25s cubic-bezier(.7,0,.2,1) 2.55s forwards}
+.intro-bars i:first-child{top:0}
+.intro-bars i:last-child{bottom:0}
+@keyframes introBar{to{height:0}}
+
+.intro-content{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.intro-kicker{font-size:11px;letter-spacing:.44em;color:var(--accent);opacity:0;animation:introUp .9s ease .5s forwards}
+.intro-name{font-size:clamp(66px,12.5vw,148px);font-weight:700;line-height:1;letter-spacing:.12em;margin-top:16px;opacity:0;
+  animation:introName 1.5s cubic-bezier(.2,.7,.2,1) .72s forwards;text-shadow:0 10px 60px rgba(0,0,0,.55)}
+.intro-line{width:0;height:1px;margin-top:28px;background:linear-gradient(90deg,transparent,rgba(111,227,210,.9),transparent);animation:introLine 1.5s cubic-bezier(.2,.7,.2,1) 1.32s forwards}
+.intro-sub{font-size:clamp(12px,1.5vw,15px);letter-spacing:.34em;color:var(--text-2);margin-top:24px;opacity:0;animation:introUp .9s ease 1.62s forwards}
+.intro-tag{font-size:11px;letter-spacing:.26em;color:var(--text-3);margin-top:14px;opacity:0;animation:introUp .9s ease 2.1s forwards}
+@keyframes introUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes introName{0%{opacity:0;filter:blur(18px);letter-spacing:.38em}100%{opacity:1;filter:blur(0);letter-spacing:.12em}}
+@keyframes introLine{to{width:min(320px,58vw)}}
+
+.intro-progress{position:absolute;left:50%;bottom:34px;z-index:4;transform:translateX(-50%);width:min(230px,50vw);height:2px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.intro-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,rgba(111,227,210,.6),var(--accent));transform-origin:left;transform:scaleX(0);animation:introProg 4.1s linear .25s forwards}
+@keyframes introProg{to{transform:scaleX(1)}}
+.intro-skip{position:absolute;right:22px;bottom:24px;z-index:5;font-size:11px;letter-spacing:.14em;color:var(--text-2);
+  border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 15px;background:rgba(8,9,12,.42);backdrop-filter:blur(8px);
+  transition:border-color .25s,color .25s}
+.intro-skip:hover{border-color:rgba(111,227,210,.55);color:var(--accent)}
+@keyframes introImgM{0%{opacity:0;transform:scale(1.10)}14%{opacity:1}100%{opacity:1;transform:scale(1.0)}}
+@media (max-width:820px){
+  .intro-img--desktop{display:none}
+  .intro-img--mobile{display:block;transform-origin:50% 6%;animation-name:introImgM}
+  .intro-bars i{height:7vh}
+  .intro-progress{bottom:26px}
+  .intro-skip{right:14px;bottom:16px;padding:7px 13px}
+}
+@media (prefers-reduced-motion:reduce){.intro{display:none !important}}
+
 /* ===================== 响应式 ===================== */
 @media (max-width:1024px){
   .hero-content{padding:44px 38px;max-width:600px}
@@ -510,6 +568,24 @@ textarea.field{resize:vertical;min-height:96px;line-height:1.7}
 </head>
 <body>
 
+<!-- ===================== 视频感开场动画 ===================== -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-media">
+    <img class="intro-img intro-img--desktop" src="assets/hero.jpg" alt="">
+    <img class="intro-img intro-img--mobile" src="assets/stand.jpg" alt="">
+  </div>
+  <div class="intro-bars"><i></i><i></i></div>
+  <div class="intro-content">
+    <span class="intro-kicker">MOYU · VISUAL PORTFOLIO</span>
+    <div class="intro-name">墨屿</div>
+    <div class="intro-line"></div>
+    <div class="intro-sub">虚拟数字人 · UI/UX 设计师</div>
+    <div class="intro-tag">把复杂的界面，收敛成一次呼吸</div>
+  </div>
+  <div class="intro-progress"><i></i></div>
+  <button class="intro-skip" id="introSkip" type="button">跳过开场 ›</button>
+</div>
+
 <!-- ===================== 导航 ===================== -->
 <header class="nav" id="nav">
   <div class="nav-inner">
@@ -557,6 +633,7 @@ textarea.field{resize:vertical;min-height:96px;line-height:1.7}
   <div class="wrap">
     <div class="hero-stage">
       <img class="hero-bg" src="assets/hero.jpg" alt="墨屿在夜间工作室里的工作场景">
+      <div class="hero-glow"></div>
       <div class="hero-scrim"></div>
 
       <div class="hero-content">
@@ -962,7 +1039,7 @@ textarea.field{resize:vertical;min-height:96px;line-height:1.7}
     <div class="footer-word">MOYU</div>
 
     <div class="footer-bottom">
-      <span>© 2026 墨屿 MOYU · 虚构角色作品集 · 基于 GitHub Pages 部署</span>
+      <span class="footer-bottom-left"><span>© 2026 墨屿 MOYU · 虚构角色作品集 · 基于 GitHub Pages 部署</span><button class="to-top" id="replayIntro" type="button"><span>重播开场</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6" transform="rotate(180 12 12)"/></svg></button></span>
       <a class="to-top" href="#top"><span>回到顶部</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
   </div>
@@ -1029,19 +1106,55 @@ textarea.field{resize:vertical;min-height:96px;line-height:1.7}
   items.forEach(el => io.observe(el));
 })();
 
-/* ===================== 首屏轻微视差 ===================== */
+/* ===================== 视频感开场动画 ===================== */
 (function(){
-  const bg = document.querySelector('.hero-bg');
-  if(!bg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let raf = null;
-  window.addEventListener('scroll', () => {
-    if(raf) return;
-    raf = requestAnimationFrame(() => {
-      const y = Math.min(window.scrollY, 620);
-      bg.style.transform = 'scale(1.02) translateY(' + (y * 0.06) + 'px)';
-      raf = null;
+  const intro = document.getElementById('intro');
+  if(!intro) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){ intro.remove(); return; }
+
+  const HOLD = 4150;      // 停留时长（与进度条 4.1s 对齐）
+  const OUT = 950;        // 淡出时长
+  let timer = null, outTimer = null, playing = false;
+
+  function lock(on){ document.documentElement.classList.toggle('intro-lock', on); }
+
+  function dismiss(instant){
+    if(!playing) return;
+    playing = false;
+    clearTimeout(timer); clearTimeout(outTimer);
+    if(instant){
+      intro.style.display = 'none';
+      lock(false);
+      return;
+    }
+    intro.classList.add('is-out');
+    lock(false);
+    outTimer = setTimeout(() => { intro.style.display = 'none'; }, OUT + 60);
+  }
+
+  function replay(){
+    clearTimeout(timer); clearTimeout(outTimer);
+    intro.style.display = '';
+    intro.classList.remove('is-out');
+    // 重置 CSS 动画：强制重排后重新添加类
+    intro.querySelectorAll('.intro-img, .intro-name, .intro-kicker, .intro-sub, .intro-tag, .intro-line, .intro-progress i, .intro-bars i').forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
     });
-  }, {passive:true});
+    lock(true);
+    playing = true;
+    timer = setTimeout(() => dismiss(false), HOLD);
+  }
+
+  document.getElementById('introSkip').addEventListener('click', () => dismiss(false));
+  window.addEventListener('keydown', e => { if(e.key === 'Escape' && playing) dismiss(false); });
+
+  const replayBtn = document.getElementById('replayIntro');
+  if(replayBtn) replayBtn.addEventListener('click', () => { window.scrollTo({top:0, behavior:'smooth'}); replay(); });
+
+  replay();
 })();
 
 /* ===================== 留言板（localStorage） ===================== */
